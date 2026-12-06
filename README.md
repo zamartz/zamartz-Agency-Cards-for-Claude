@@ -2,10 +2,11 @@
 
 Branded, interactive cards for Claude chats. You hand a card some data, and it renders a clean overview with buttons that send the next step back to Claude. It's built for analytics and paid media teams who check a lot of numbers and want every check to look the same, wherever it came from.
 
-There are two cards:
+There are three cards:
 
 - **Data card.** Headline, KPIs, flags, up to two charts, a raw-numbers table, a bottom line, next-step buttons and a deliverables checklist (tick several, build them together).
 - **Change card.** A step-by-step approval view for a proposed change: draft, approve, publish, cancel. One step per click, and the note field takes an approval reference, edit feedback or a cancel reason.
+- **Release card.** A release waiting for a yes: KPIs, the process so far, one box per repo, Review tiles and actions in two groups. A yes asks for a dry run; a push or tag button only appears once the dry run has passed.
 
 | Data card · paid media | Data card · analytics | Change card |
 |---|---|---|
@@ -92,10 +93,11 @@ Your Claude skill loads the card from jsDelivr and passes it your theme, data an
 <script>
   AgencyCards.data(document.getElementById("card"), THEME, DATA, ACTIONS);
   // or, for a change set: AgencyCards.change(document.getElementById("card"), THEME, CHANGE, ACTIONS);
+  // or, for a release: AgencyCards.release(document.getElementById("card"), THEME, RELEASE, ACTIONS);
 </script>
 ```
 
-If you forked the repo, swap `zamartz/zamartz-Agency-Cards-for-Claude` in that URL for `YOUR-ORG/YOUR-FORK-NAME` and tag your own releases. Pin a tag (`@v1`) rather than `@main`, so a change to the repo never changes a card mid-week. The data shape for each card is in [docs/data-card.md](docs/data-card.md) and [docs/change-card.md](docs/change-card.md), with a filled example for a fictional store in `examples/`.
+If you forked the repo, swap `zamartz/zamartz-Agency-Cards-for-Claude` in that URL for `YOUR-ORG/YOUR-FORK-NAME` and tag your own releases. Pin a tag (`@v1`) rather than `@main`, so a change to the repo never changes a card mid-week. The data shape for each card is in [docs/data-card.md](docs/data-card.md), [docs/change-card.md](docs/change-card.md) and [docs/release-card.md](docs/release-card.md), with a filled example for a fictional store in `examples/`.
 
 ## Preview page
 

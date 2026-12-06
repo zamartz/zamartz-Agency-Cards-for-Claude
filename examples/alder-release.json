@@ -1,0 +1,42 @@
+{
+  "header": {
+    "eyebrow": "Alder (demo) · Release",
+    "title": "alder-storefront-plugin 2.4.0 is waiting for your yes.",
+    "emphasis": "yes",
+    "dek": "Review passed after one fix batch. Nothing is pushed until you say so, and the first yes is a dry run."
+  },
+  "project_key": "alder-storefront-plugin",
+  "version": "2.4.0",
+  "release_id": "alder-2-4-0",
+  "approver": "demo-approver",
+  "stage": "your_yes",
+  "kpis": [
+    { "label": "Commits", "value": "14", "hint": "Since 2.3.1" },
+    { "label": "Files changed", "value": "23", "hint": "Across both repos" },
+    { "label": "Tests", "value": "128 / 128", "hint": "Last run passed", "tone": "good" },
+    { "label": "Open findings", "value": "0", "hint": "2 fixed in review", "tone": "good" }
+  ],
+  "process": [
+    { "label": "Build", "state": "done", "command": "npm run build" },
+    { "label": "Review", "state": "done" },
+    { "label": "Fix batch", "state": "done" },
+    { "label": "Your yes", "state": "now" },
+    { "label": "Dry run", "state": "next", "command": "npm pack --dry-run" },
+    { "label": "Push and tag", "state": "next" },
+    { "label": "Store listing", "state": "outside" }
+  ],
+  "repos": [
+    {
+      "name": "alder-storefront-plugin",
+      "visibility": "private",
+      "lines": ["Version 2.3.1 → 2.4.0", "Cart drawer no longer jumps on mobile", "Product grid loads half the images up front"]
+    },
+    {
+      "name": "alder-storefront-plugin-dist",
+      "visibility": "public",
+      "lines": ["Built plugin zip and changelog for 2.4.0", "No source files, no test files"]
+    }
+  ],
+  "covers": "a dry run of 2.4.0 in both repos: build, checks and the export, all on this machine.",
+  "not_covers": "pushing, tagging, merging or the store listing. Each needs its own yes."
+}

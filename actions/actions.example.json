@@ -81,5 +81,84 @@
     "retry": "Retry publishing change set {change_set} for {client} as {approver}.",
     "read_state": "Read the current state of everything in change set {change_set} for {client}.",
     "turn_on": "Draft a new change set for {client} that turns on campaign {campaign}. Draft only."
+  },
+  "release": {
+    "note": {
+      "label": "Note: why you're holding, what to change, or a word with your yes",
+      "placeholder": "One line"
+    },
+    "review": [
+      {
+        "key": "files",
+        "label": "Changed files",
+        "hint": "Every file in this release",
+        "icon": "watch",
+        "prompt": "List every file changed in {project} {version}, grouped by repo. Read only."
+      },
+      {
+        "key": "tests",
+        "label": "Test results",
+        "hint": "Last run, every check",
+        "icon": "resolved",
+        "tone": "good",
+        "prompt": "Show the last test and check results for {project} {version}. Read only."
+      },
+      {
+        "key": "changelog",
+        "label": "Changelog",
+        "hint": "As it will ship",
+        "icon": "context",
+        "prompt": "Show the changelog for {project} {version} as it will ship. Read only.",
+        "prompt_with_note": "Show the changelog for {project} {version} as it will ship, with this in mind: {note}. Read only."
+      }
+    ],
+    "needs_word": [
+      {
+        "key": "dry_run",
+        "label": "Release dry run",
+        "hint": "Builds and checks locally; pushes nothing",
+        "primary": true,
+        "prompt": "Release {project} {version} as a dry run only, approved by {approver}. Build and check everything locally. Don't push, tag or merge.",
+        "prompt_with_note": "Release {project} {version} as a dry run only, approved by {approver}. Note: {note}. Build and check everything locally. Don't push, tag or merge."
+      },
+      {
+        "key": "push",
+        "label": "Push and tag",
+        "hint": "Only after a clean dry run",
+        "pushes": true,
+        "when": "stage=dry_run_ok",
+        "prompt": "Push and tag {project} {version} as {approver}. Dry run {release} passed."
+      },
+      {
+        "key": "hold",
+        "label": "Hold",
+        "hint": "Stops the release here and says why",
+        "needs_note": true,
+        "note_error": "Say why you're holding first.",
+        "prompt": "Hold release {release} of {project} {version}: {note}. Change nothing else."
+      },
+      {
+        "key": "request_changes",
+        "label": "Request changes",
+        "hint": "Sends it back with your note; no release",
+        "needs_note": true,
+        "note_error": "Say what to change first.",
+        "prompt": "Request changes to {project} {version} before release: {note}. Don't release."
+      }
+    ],
+    "read_only": [
+      {
+        "key": "check_origin",
+        "label": "Check with origin",
+        "hint": "Compares local and remote; changes nothing",
+        "prompt": "Check {project} against its remote: what is ahead, behind or untagged. Read only."
+      },
+      {
+        "key": "reread_review",
+        "label": "Re-read review",
+        "hint": "Which findings are still open",
+        "prompt": "Re-read the review of {project} {version} and list what is still open. Read only."
+      }
+    ]
   }
 }

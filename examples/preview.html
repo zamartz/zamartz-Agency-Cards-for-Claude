@@ -31,6 +31,7 @@
       <option value="alder-google-ads">Data card: Google Ads</option>
       <option value="alder-ga4">Data card: GA4</option>
       <option value="alder-change-set">Change card</option>
+      <option value="alder-release">Release card</option>
     </select>
   </label>
   <label>Theme
@@ -69,10 +70,12 @@
     examples: {
       "alder-google-ads": "alder-google-ads.json",
       "alder-ga4": "alder-ga4.json",
-      "alder-change-set": "alder-change-set.json"
+      "alder-change-set": "alder-change-set.json",
+      "alder-release": "alder-release.json"
     },
     themes: { alder: "../themes/alder.json", zamartz: "../themes/zamartz.json" },
-    actions: "../actions/actions.example.json"
+    actions: "../actions/actions.example.json",
+    methods: { "alder-change-set": "change", "alder-release": "release" }
   };
   var cache = {};
 
@@ -93,7 +96,7 @@
       load(FILES.actions)
     ]).then(function (loaded) {
       var root = document.getElementById("card");
-      var method = exampleKey === "alder-change-set" ? "change" : "data";
+      var method = FILES.methods[exampleKey] || "data";
       AgencyCards[method](root, loaded[0], loaded[1], loaded[2]);
     }).catch(function (error) {
       document.getElementById("card").textContent = "Could not load: " + error.message;

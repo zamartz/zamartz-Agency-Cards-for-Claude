@@ -154,7 +154,7 @@ Colors must be CSS colors: hex, a color name, or `rgb()`, `hsl()`, `hwb()`, `lab
 { "steps": [], "files": [], "messages": [], "build": {}, "change": {} }
 ```
 
-Filled example: `actions/actions.example.json`. `change` is used by the change card (see `docs/change-card.md`).
+Filled example: `actions/actions.example.json`. `change` is used by the change card (see `docs/change-card.md`). `release` is used by the release card (see `docs/release-card.md`).
 
 ### Steps (Next steps)
 
