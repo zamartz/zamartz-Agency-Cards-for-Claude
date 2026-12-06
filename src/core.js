@@ -76,9 +76,21 @@ const ICON_SHAPES = {
   lock: [["rect", { x: 5, y: 11, width: 14, height: 10, rx: 2 }], ["path", { d: "M8 11V7a4 4 0 0 1 8 0v4" }]],
   upload: [["path", { d: "M7 18a4.6 4.4 0 0 1 0-9 5 4.5 0 0 1 11 2h1a3.5 3.5 0 0 1 0 7h-1" }], ["path", { d: "m9 15 3-3 3 3M12 12v9" }]],
 };
+Object.assign(ICON_SHAPES, {
+  check: [["path", { d: "m5 12.5 4.5 4.5L19 7" }]],
+  "user-check": [["circle", { cx: 9, cy: 7, r: 4 }], ["path", { d: "M3 21v-2a4 4 0 0 1 4-4h4M15 19l2 2 4-4" }]],
+  forward: [["circle", { cx: 12, cy: 12, r: 9 }], ["path", { d: "M8 12h8M13 9l3 3-3 3" }]],
+  package: [["path", { d: "M12 3 3 7.5v9L12 21l9-4.5v-9L12 3zM3 7.5 12 12l9-4.5M12 12v9" }]],
+  "pull-request": [["circle", { cx: 6, cy: 6, r: 2 }], ["circle", { cx: 6, cy: 18, r: 2 }], ["circle", { cx: 18, cy: 18, r: 2 }], ["path", { d: "M6 8v8M11 6h5a2 2 0 0 1 2 2v8" }]],
+  "message-check": [["path", { d: "M4 5h16v11H9l-5 4z" }], ["path", { d: "m9 10.5 2 2 4-4" }]],
+  commit: [["circle", { cx: 12, cy: 12, r: 3 }], ["path", { d: "M3 12h6M15 12h6" }]],
+  folder: [["path", { d: "M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" }]],
+  zip: [["path", { d: "M6 3h8l5 5v13H6zM14 3v5h5M10 8h2M10 12h2M10 16h2" }]],
+  list: [["path", { d: "M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" }]],
+});
 ICON_SHAPES.alert = ICON_SHAPES.risk;
 
-/** A stroked line icon as an inline SVG. Names: risk, watch, resolved, context, lock, upload, alert. */
+/** A stroked line icon as an inline SVG. Names: risk, watch, resolved, context, lock, upload, alert, and for the release card check, user-check, forward, package, pull-request, message-check, commit, folder, zip, list. */
 export function lineIcon(name, size = 16) {
   const icon = svgElement("svg", { viewBox: "0 0 24 24", width: size, height: size, "aria-hidden": "true", focusable: "false", "data-icon": name });
   const group = svgElement("g", { fill: "none", stroke: "currentColor", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round" });

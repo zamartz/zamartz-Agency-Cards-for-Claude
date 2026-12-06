@@ -25,7 +25,7 @@ It returns the card element, or `null` after drawing a one-line error (`[data-ac
 
 ## Reading order
 
-Header, KPIs, Process, one box per repo, then the footer (Review on the left, Actions on the right; stacked under 600px), then the hand-off line. The footer's two columns are headed **Review** and **Actions** (plain headings, no `data-ac` hook); the Actions column holds the note field, then **Needs your word**, then **Read only**.
+Header, KPIs (value, then label, then hint), Process (a heading, then the chips), one box per repo, then the footer (Review as a two-column grid of tiles on the left, Actions on the right; stacked when the card is narrow), then the hand-off line, drawn as one paragraph on the footer's background. The footer's two columns are headed **Review** and **Actions** (plain headings, no `data-ac` hook); the Actions column holds the note field, then **Needs your word**, then **Read only**. The note is one box with no visible label: what you see is `note.placeholder`, and `note.label` is read by screen readers, so write the same words in both (the example does). Each action is a row card: the button on the left, its hint beside it.
 
 ## Data
 
@@ -40,6 +40,7 @@ Header, KPIs, Process, one box per repo, then the footer (Review on the left, Ac
 | `kpis` | KPI[] | yes | 2 to 4 tiles in one row (2-up under 600px). Extra entries are ignored. |
 | `process` | Step[] | yes | The Process row. Exactly one step must be `now`. |
 | `repos` | Repo[] | yes | One box per repo, in the order given. At least one. |
+| `handoff` | string | no | An opening sentence for the hand-off paragraph, drawn as text before `Your yes covers`. Left out or not a string: nothing is drawn. |
 | `covers` | string | yes | Hand-off line: `Your yes covers: {covers}` |
 | `not_covers` | string | yes | Hand-off line, after it: `It does not cover: {not_covers}` |
 
@@ -56,26 +57,26 @@ Header, KPIs, Process, one box per repo, then the footer (Review on the left, Ac
 
 | Field | Type | Required | On screen |
 |---|---|---|---|
-| `label` | string | yes | Tile name. |
+| `label` | string | yes | Tile name, under the value. |
 | `value` | string | yes | The figure, already written (`14`, `128 / 128`). |
-| `hint` | string | no | Small line under the value. |
-| `tone` | `"good"` \| `"bad"` \| `"watch"` | no | Colors the value. No tone: ink. |
+| `hint` | string | no | Small line under the label. |
+| `tone` | `"good"` \| `"bad"` \| `"watch"` | no | Kept as `data-tone` on the tile. Draws nothing: the release card shows no tone color, so the value stays ink. |
 
 ### Step
 
 | Field | Type | Required | On screen |
 |---|---|---|---|
 | `label` | string | yes | Step name. |
-| `state` | `"done"` \| `"now"` \| `"next"` \| `"outside"` | yes | `done`: checked. `now`: drawn on the accent, the one step happening. `next`: still to do. `outside`: done by someone or something outside this release (muted, dashed). |
-| `command` | string | no | A short command label under the step, in the mono font. Shown as written; never run, never sent. |
+| `state` | `"done"` \| `"now"` \| `"next"` \| `"outside"` | yes | Chips wrap in a row with an arrow between each pair. `done`: green tint with a tick. `now`: yellow highlight with a dark outline and a person icon, the only emphasised chip. `next`: outlined, with an icon. `outside`: done by someone or something outside this release (muted, dashed outline). |
+| `command` | string | no | A short command label beside the step name, in the mono font. Shown as written; never run, never sent. |
 
 ### Repo
 
 | Field | Type | Required | On screen |
 |---|---|---|---|
-| `name` | string | yes | Box title, in the mono font. |
+| `name` | string | yes | Box title, in the body font, with the pill right after it. |
 | `visibility` | `"public"` \| `"private"` | yes | The pill: `Public` (class `ac-pill-public`) or `Private` (class `ac-pill-private`). The pill comes from this field only, never from the name. |
-| `lines` | string[] | yes | What changes in this repo, one line each. May be empty. |
+| `lines` | string[] | yes | What changes in this repo, one bullet each. May be empty. |
 
 ## Release actions
 
@@ -99,8 +100,8 @@ Filled example: the `release` object in `actions/actions.example.json`. The menu
 | `key` | string | yes | Unique id (`data-key`). |
 | `label` | string | yes | Tile title. |
 | `hint` | string | no | Small line under the title. |
-| `icon` | string | no | A line icon: `watch`, `resolved`, `context`, `lock`, `upload` or `risk`. Unknown names draw `context`. |
-| `tone` | `"good"` \| `"bad"` \| `"watch"` | no | Tints the tile. |
+| `icon` | string | no | A line icon: `watch`, `resolved`, `context`, `lock`, `upload`, `risk`, `pull-request`, `message-check`, `commit`, `folder`, `zip` or `list`. Unknown names draw `context`. |
+| `tone` | `"good"` \| `"bad"` \| `"watch"` | no | Kept as `data-tone` on the tile. Draws nothing. |
 | `prompt` | string | yes | Sent on click when the note is empty. |
 | `prompt_with_note` | string | no | Sent instead when the note is filled. Without it the note is left out. |
 | `when` | condition | no | Show the tile only when it holds. See [Conditions](#conditions). |
@@ -115,6 +116,7 @@ Filled example: the `release` object in `actions/actions.example.json`. The menu
 | `primary` | boolean | no | Drawn as the primary button. Only the first drawn action with `primary` counts. |
 | `needs_note` | boolean | no | Blocked while the note is empty. |
 | `note_error` | string | no | The message when blocked. Default `Add a note first.` |
+| `command` | string | no | A short command label drawn in mono after the hint. Checked like a prompt value (1 to 100 letters, digits or `. _ @ + / -`, no spaces), otherwise the card draws the one-line error `actions.release.{group}[n].command may hold only…`; never put in a prompt. Not a string: not drawn. |
 | `pushes` | boolean | no | The action pushes, tags or merges. Drawn only at stage `dry_run_ok`, and disabled once it has sent. |
 | `prompt` | string | yes | Sent on click when the note is empty (or always, with `needs_note`). |
 | `prompt_with_note` | string | no | Sent instead when the note is filled. Without it the note is left out. |
@@ -132,7 +134,7 @@ With `actions/actions.example.json` and `examples/alder-release.json`, **Release
 
 > Release alder-storefront-plugin 2.4.0 as a dry run only, approved by demo-approver. Build and check everything locally. Don't push, tag or merge.
 
-Every button label ends in ` ↗`. After a click the card shows `Sent: {message}` and the button reads `{label} · sent`.
+Every action button label ends in ` ↗`; a Review tile shows its label as written. After a click the card shows `Sent: {message}` and the button reads `{label} · sent`.
 
 ## DOM hooks
 

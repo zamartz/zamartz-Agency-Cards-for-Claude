@@ -89,7 +89,7 @@ Your Claude skill loads the card from jsDelivr and passes it your theme, data an
 
 ```html
 <div id="card"></div>
-<script src="https://cdn.jsdelivr.net/gh/zamartz/zamartz-Agency-Cards-for-Claude@v1/dist/cards.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/zamartz/zamartz-Agency-Cards-for-Claude@v1.1.1/dist/cards.min.js"></script>
 <script>
   AgencyCards.data(document.getElementById("card"), THEME, DATA, ACTIONS);
   // or, for a change set: AgencyCards.change(document.getElementById("card"), THEME, CHANGE, ACTIONS);
@@ -97,7 +97,7 @@ Your Claude skill loads the card from jsDelivr and passes it your theme, data an
 </script>
 ```
 
-If you forked the repo, swap `zamartz/zamartz-Agency-Cards-for-Claude` in that URL for `YOUR-ORG/YOUR-FORK-NAME` and tag your own releases. Pin a tag (`@v1`) rather than `@main`, so a change to the repo never changes a card mid-week. The data shape for each card is in [docs/data-card.md](docs/data-card.md), [docs/change-card.md](docs/change-card.md) and [docs/release-card.md](docs/release-card.md), with a filled example for a fictional store in `examples/`.
+If you forked the repo, swap `zamartz/zamartz-Agency-Cards-for-Claude` in that URL for `YOUR-ORG/YOUR-FORK-NAME` and tag your own releases. Pin an exact release tag such as `@v1.1.1`, with no moving major tag like `@v1`: jsDelivr serves a tag like `v1` as a fixed version, so it will not follow later releases, and `@main` would change a card mid-week. The data shape for each card is in [docs/data-card.md](docs/data-card.md), [docs/change-card.md](docs/change-card.md) and [docs/release-card.md](docs/release-card.md), with a filled example for a fictional store in `examples/`.
 
 ## Preview page
 

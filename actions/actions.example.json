@@ -85,7 +85,7 @@
   "release": {
     "note": {
       "label": "Note: why you're holding, what to change, or a word with your yes",
-      "placeholder": "One line"
+      "placeholder": "Note: why you're holding, what to change, or a word with your yes"
     },
     "review": [
       {
@@ -151,12 +151,14 @@
         "key": "check_origin",
         "label": "Check with origin",
         "hint": "Compares local and remote; changes nothing",
+        "command": "status",
         "prompt": "Check {project} against its remote: what is ahead, behind or untagged. Read only."
       },
       {
         "key": "reread_review",
         "label": "Re-read review",
         "hint": "Which findings are still open",
+        "command": "review",
         "prompt": "Re-read the review of {project} {version} and list what is still open. Read only."
       }
     ]

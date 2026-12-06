@@ -9,6 +9,7 @@
   "version": "2.4.0",
   "release_id": "alder-2-4-0",
   "approver": "demo-approver",
+  "handoff": "Hands off to the release manager.",
   "stage": "your_yes",
   "kpis": [
     { "label": "Commits", "value": "14", "hint": "Since 2.3.1" },

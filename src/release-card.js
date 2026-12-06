@@ -6,7 +6,8 @@ import { el, normalizeTheme, createCardRoot, logoElement, lineIcon, fillTemplate
 const STAGES = ["review", "your_yes", "dry_run_ok", "released", "held"];
 const NOTE_MAX = 300;
 const MAX_KPIS = 4;
-const STEP_MARKS = { done: "✓", now: "●", next: "○", outside: "" };
+// One icon per step state: ticked, a person (waiting on someone), still to come, handled outside.
+const STEP_ICONS = { done: "check", now: "user-check", next: "forward", outside: "package" };
 // The values that go into every prompt: one word, no spaces, so data cannot add a sentence.
 const PROMPT_VALUE = /^[A-Za-z0-9._@+\/-]{1,100}$/;
 // Names have no @ + /; a version is a semantic version: 2.4.0 or 2.4.0-rc.1.
@@ -59,6 +60,14 @@ function checkData(data, actions) {
   });
   requireEntries(menu.needs_word, "actions.release.needs_word", ["key", "label", "hint", "prompt"]);
   requireEntries(menu.read_only, "actions.release.read_only", ["key", "label", "hint", "prompt"]);
+  // An optional command label is checked like a prompt value, though it is never sent in one.
+  for (const group of ["needs_word", "read_only"]) {
+    menu[group].forEach((action, index) => {
+      if (action.command !== undefined && typeof action.command === "string" && !PROMPT_VALUE.test(action.command)) {
+        throw new Error(`actions.release.${group}[${index}].command may hold only letters, digits and . _ @ + / - (1 to 100)`);
+      }
+    });
+  }
   return menu;
 }
 
@@ -86,8 +95,8 @@ function buildKpis(data) {
   for (const kpi of kpis) {
     row.append(
       el("div", { className: "ac-kpi", dataAc: "kpi", attributes: { "data-tone": ["good", "bad", "watch"].includes(kpi.tone) ? kpi.tone : null } },
-        el("div", { className: "ac-kpi-label", dataAc: "kpi-label", text: kpi.label }),
         el("div", { className: "ac-kpi-value", dataAc: "kpi-value", text: kpi.value }),
+        el("div", { className: "ac-kpi-label", dataAc: "kpi-label" }, el("span", { text: kpi.label })),
         text(kpi.hint) ? el("div", { className: "ac-kpi-delta", dataAc: "kpi-hint", text: kpi.hint }) : null)
     );
   }
@@ -97,15 +106,16 @@ function buildKpis(data) {
 /* ------------------------------------------------------------- process */
 
 function buildProcess(data) {
-  const row = el("div", { className: "ac-rel-process", dataAc: "process" });
-  for (const step of data.process) {
+  const row = el("div", { className: "ac-rel-process", dataAc: "process" }, el("div", { className: "ac-rel-heading ac-rel-process-heading", text: "Process" }));
+  data.process.forEach((step, index) => {
     row.append(
       el("div", { className: "ac-rel-step", dataAc: "step", attributes: { "data-state": step.state } },
-        el("span", { className: "ac-rel-step-mark", attributes: { "aria-hidden": "true" }, text: STEP_MARKS[step.state] || "" }),
+        el("span", { className: "ac-rel-step-mark", attributes: { "aria-hidden": "true" } }, lineIcon(STEP_ICONS[step.state] || "forward", 16)),
         el("span", { className: "ac-rel-step-label", dataAc: "step-label", text: step.label }),
         text(step.command) ? el("span", { className: "ac-rel-step-command", dataAc: "step-command", text: step.command }) : null)
     );
-  }
+    if (index < data.process.length - 1) row.append(el("span", { className: "ac-rel-arrow", attributes: { "aria-hidden": "true" }, text: "→" }));
+  });
   return row;
 }
 
@@ -120,7 +130,7 @@ function buildRepos(data) {
         el("div", { className: "ac-rel-repo-head" },
           el("span", { className: "ac-rel-repo-name", dataAc: "repo-name", text: repo.name }),
           el("span", { className: "ac-pill " + (isPublic ? "ac-pill-public" : "ac-pill-private"), dataAc: "repo-pill", text: isPublic ? "Public" : "Private" })),
-        (Array.isArray(repo.lines) ? repo.lines.filter(text) : []).map((line) => el("div", { className: "ac-rel-repo-line", dataAc: "repo-line", text: line })))
+        el("ul", { className: "ac-rel-repo-lines" }, (Array.isArray(repo.lines) ? repo.lines.filter(text) : []).map((line) => el("li", { className: "ac-rel-repo-line", dataAc: "repo-line", text: line }))))
     );
   }
   return list;
@@ -165,10 +175,10 @@ function buildFooter(data, menu) {
   const review = el("div", { className: "ac-rel-review", dataAc: "review" }, el("div", { className: "ac-rel-heading", text: "Review" }));
   const tiles = el("div", { className: "ac-rel-tiles" });
   for (const tile of menu.review.filter(drawn)) {
-    const label = el("span", { className: "ac-rel-tile-label", text: tile.label + " ↗" });
+    const label = el("span", { className: "ac-rel-tile-label", text: tile.label });
     const button = el("button", { className: "ac-rel-tile-button", attributes: { type: "button" } },
-      el("span", { className: "ac-rel-tile-icon" }, lineIcon(tile.icon || "context", 18)),
-      el("span", { className: "ac-rel-tile-text" }, label, text(tile.hint) ? el("small", { text: tile.hint }) : null));
+      el("span", { className: "ac-rel-tile-row" }, el("span", { className: "ac-rel-tile-icon" }, lineIcon(tile.icon || "context", 16)), label),
+      text(tile.hint) ? el("small", { className: "ac-rel-tile-hint", text: tile.hint }) : null);
     button.addEventListener("click", () => send(tile, label, tile.label));
     tiles.append(el("div", { className: "ac-rel-tile", dataAc: "tile", attributes: { "data-key": tile.key, "data-tone": ["good", "bad", "watch"].includes(tile.tone) ? tile.tone : null } }, button));
   }
@@ -176,7 +186,7 @@ function buildFooter(data, menu) {
 
   // Actions: one note, then two groups.
   const act = el("div", { className: "ac-rel-act", dataAc: "act" }, el("div", { className: "ac-rel-heading", text: "Actions" }));
-  act.append(el("div", { className: "ac-note ac-rel-note", dataAc: "note" }, el("label", { className: "ac-note-label", attributes: { for: noteId }, text: text(noteConfig.label) ? noteConfig.label : "Note" }), input, noteError));
+  act.append(el("div", { className: "ac-note ac-rel-note", dataAc: "note" }, el("label", { className: "ac-note-label ac-sr-only", attributes: { for: noteId }, text: text(noteConfig.label) ? noteConfig.label : "Note" }), input, noteError));
   let primaryUsed = false;
   const buildGroup = (key, title, entries) => {
     const group = el("div", { className: "ac-rel-group", dataAc: "group", attributes: { "data-group": key } }, el("div", { className: "ac-rel-group-title", dataAc: "group-title", text: title }));
@@ -188,7 +198,7 @@ function buildFooter(data, menu) {
       button.addEventListener("click", () => {
         if (send(entry, button, entry.label) && entry.pushes) button.disabled = true;
       });
-      group.append(el("div", { className: "ac-rel-action", dataAc: "action", attributes: { "data-key": entry.key } }, button, el("span", { className: "ac-rel-action-hint", dataAc: "action-hint", text: text(entry.hint) ? entry.hint : "" })));
+      group.append(el("div", { className: "ac-rel-action", dataAc: "action", attributes: { "data-key": entry.key } }, button, el("span", { className: "ac-rel-action-hint", dataAc: "action-hint" }, text(entry.hint) ? entry.hint : "", text(entry.command) && PROMPT_VALUE.test(entry.command) ? [" ", el("span", { className: "ac-rel-action-command", dataAc: "action-command", text: entry.command })] : null)));
     }
     return group;
   };
@@ -199,17 +209,33 @@ function buildFooter(data, menu) {
 
 /* ---------------------------------------------------------------- card */
 
+// The release card draws its text in the theme's ink on a light surface. On a
+// dark host surface the ink would not read, so the card uses the host's own
+// text colors there (class ac-rel-dark).
+function surfaceIsDark(card) {
+  const match = (getComputedStyle(card).backgroundColor || "").match(/[\d.]+/g);
+  if (!match || match.length < 3 || (match.length > 3 && Number(match[3]) < 0.5)) return false;
+  const [r, g, b] = match.slice(0, 3).map((value) => {
+    const channel = Number(value) / 255;
+    return channel <= 0.03928 ? channel / 12.92 : Math.pow((channel + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.18;
+}
+
 export function renderReleaseCard(root, theme, data, actions) {
   const normalized = normalizeTheme(theme);
   const menu = checkData(data, actions);
   const card = createCardRoot(root, normalized, "ac-release");
+  if (surfaceIsDark(card)) card.classList.add("ac-rel-dark");
   card.setAttribute("role", "group");
   card.setAttribute("aria-label", `${data.project_key} ${data.version} release, ${data.stage.replace(/_/g, " ")}`);
   card.append(buildHeader(data, normalized), buildKpis(data), buildProcess(data), buildRepos(data), buildFooter(data, menu));
   card.append(
     el("div", { className: "ac-rel-handoff", dataAc: "handoff" },
-      el("div", { dataAc: "covers" }, el("span", { className: "ac-rel-lead", text: "Your yes covers: " }), data.covers),
-      el("div", { dataAc: "not-covers" }, el("span", { className: "ac-rel-lead", text: "It does not cover: " }), data.not_covers))
+      text(data.handoff) ? [el("span", { dataAc: "handoff-line", text: data.handoff }), " "] : null,
+      el("span", { dataAc: "covers" }, el("span", { className: "ac-rel-lead", text: "Your yes covers: " }), data.covers),
+      " ",
+      el("span", { dataAc: "not-covers" }, el("span", { className: "ac-rel-lead", text: "It does not cover: " }), data.not_covers))
   );
   return card;
 }

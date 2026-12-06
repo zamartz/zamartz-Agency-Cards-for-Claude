@@ -1,77 +1,117 @@
 /* Release card styles (.ac-card.ac-release). Joined after styles.css and
-   styles-change.css by src/index.js at build. The header and KPI row reuse the
-   data card's classes; everything else is ac-rel-*. Every color and font comes
-   from the --ac-* variables or the host's own neutrals (via --acn-* in styles.css). */
+   styles-change.css by src/index.js at build. The header reuses the data
+   card's classes; everything else is ac-rel-*. Every color and font comes from
+   the --ac-* variables or the host's own neutrals (via --acn-* in styles.css).
+   The look is the approved release mockup: ink text on a light surface. On a
+   dark host surface the card adds ac-rel-dark and uses the host's text colors. */
 
-.ac-release { font-size: 13px; line-height: 1.5; text-align: left; }
-.ac-release .ac-kpi[data-tone=good] .ac-kpi-value { color: var(--ac-good); }
-.ac-release .ac-kpi[data-tone=bad] .ac-kpi-value { color: var(--ac-bad); }
-.ac-release .ac-kpi[data-tone=watch] .ac-kpi-value { color: var(--acn-ink-soft); }
-.ac-release .ac-kpi-value { overflow-wrap: anywhere; }
+.ac-release {
+  --acr-ink: var(--ac-ink);
+  --acr-soft: var(--acn-ink-soft);
+  --acr-line: color-mix(in srgb, var(--ac-ink) 16%, var(--acn-surface));
+  --acr-line-strong: color-mix(in srgb, var(--ac-ink) 25%, var(--acn-surface));
+  --acr-faint: color-mix(in srgb, var(--ac-ink) 40%, var(--acn-surface));
+  --acr-next: color-mix(in srgb, var(--ac-ink) 60%, var(--acn-surface));
+  --acr-outside: color-mix(in srgb, var(--ac-ink) 50%, var(--acn-surface));
+  font-size: 13px; line-height: normal; text-align: left; color: var(--acr-ink);
+}
+.ac-release.ac-rel-dark {
+  --acr-ink: var(--acn-text);
+  --acr-soft: var(--acn-muted);
+  --acr-line: var(--acn-border);
+  --acr-line-strong: var(--acn-border-strong);
+  --acr-faint: var(--acn-muted);
+  --acr-next: var(--acn-muted);
+  --acr-outside: var(--acn-muted);
+}
+.ac-release .ac-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-/* ---- process ---- */
-.ac-release .ac-rel-process { display: flex; flex-wrap: wrap; gap: 8px; padding: 20px 24px 0; }
-.ac-release .ac-rel-step { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; min-width: 0; max-width: 100%; padding: 6px 10px; border-radius: 8px; border: 0.5px solid var(--acn-border); background: var(--acn-neutral); color: var(--acn-text); }
-.ac-release .ac-rel-step-mark { font-size: 11px; width: 12px; text-align: center; color: var(--acn-muted); }
-.ac-release .ac-rel-step-label { font-weight: 500; overflow-wrap: anywhere; }
-.ac-release .ac-rel-step-command { flex: 1 0 100%; padding-left: 18px; font-family: var(--font-mono, ui-monospace, Menlo, monospace); font-size: 11px; color: var(--acn-muted); overflow-wrap: anywhere; }
-.ac-release .ac-rel-step[data-state=done] { background: var(--ac-tint); border-color: transparent; color: var(--ac-ink); }
-.ac-release .ac-rel-step[data-state=done] .ac-rel-step-mark, .ac-release .ac-rel-step[data-state=done] .ac-rel-step-command { color: var(--ac-ink); }
-.ac-release .ac-rel-step[data-state=now] { background: var(--ac-accent); border-color: var(--ac-accent); color: var(--acn-on-accent); }
-.ac-release .ac-rel-step[data-state=now] .ac-rel-step-mark, .ac-release .ac-rel-step[data-state=now] .ac-rel-step-command { color: var(--acn-on-accent); }
-.ac-release .ac-rel-step[data-state=outside] { background: transparent; border: 1px dashed var(--acn-border-strong); color: var(--acn-muted); }
+/* ---- header: sized to the mockup; the logo and motif come from the theme ---- */
+.ac-release .ac-header { padding: 20px 24px 18px; }
+.ac-release.ac-motif-slant .ac-hd, .ac-release.ac-motif-mark .ac-hd { padding-right: 0; }
+.ac-release .ac-slant { top: -20px; right: 60px; width: 28px; height: 200px; transform: rotate(32deg); transform-origin: 50% 50%; }
+.ac-release .ac-logo { margin: -2px 0; }
+.ac-release .ac-title { margin-top: 8px; }
+.ac-release .ac-title em { font-weight: 500; }
+.ac-release .ac-dek { max-width: 540px; margin-top: 8px; font-size: 15px; color: inherit; }
+
+/* ---- KPIs: value, then label, then the hint ---- */
+.ac-release .ac-kpis { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; padding: 18px 24px 18px; }
+.ac-release .ac-kpi { padding: 10px 12px; color: var(--acr-ink); }
+.ac-release .ac-kpi-value { margin: 0; font-family: var(--ac-font-body); font-size: 20px; font-weight: 500; line-height: normal; overflow-wrap: anywhere; }
+.ac-release .ac-kpi-label { font-size: 16px; line-height: normal; color: var(--acr-soft); }
+.ac-release .ac-kpi-label > span { font-size: 12px; }
+.ac-release .ac-kpi-delta { margin-top: 2px; font-size: 11px; color: var(--acr-soft); }
+
+/* ---- headings ---- */
+.ac-release .ac-rel-heading { font-family: var(--ac-font-labels); font-size: 13px; font-weight: 400; color: var(--acr-soft); margin: 0 0 8px; }
+.ac-release.ac-labels-caps .ac-rel-heading, .ac-release.ac-labels-caps .ac-rel-group-title { text-transform: uppercase; letter-spacing: 0.12em; }
+
+/* ---- process: chips with an arrow between each pair ---- */
+.ac-release .ac-rel-process { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 0 24px; }
+.ac-release .ac-rel-process-heading { flex: 0 0 100%; margin: 0 0 4px; }
+.ac-release .ac-rel-step { display: flex; align-items: center; gap: 5px; min-width: 0; max-width: 100%; padding: 6px 9px; font-size: 12px; border-radius: 8px; border: 1px solid var(--acr-line-strong); background: var(--acn-surface); color: var(--acr-ink); }
+.ac-release .ac-rel-step-mark { display: inline-flex; flex: 0 0 auto; }
+.ac-release .ac-rel-step-label { overflow-wrap: anywhere; }
+.ac-release .ac-rel-step-command { font-family: var(--font-mono, ui-monospace, Menlo, monospace); font-size: 11px; color: var(--acr-soft); overflow-wrap: anywhere; }
+.ac-release .ac-rel-arrow { color: var(--acr-faint); font-size: 14px; }
+.ac-release .ac-rel-step[data-state=done] { background: var(--acn-resolved); border-color: color-mix(in srgb, var(--ac-good) 40%, white); color: var(--ac-ink); }
+.ac-release .ac-rel-step[data-state=done] .ac-rel-step-command { color: var(--ac-ink-soft, var(--acn-ink-soft)); }
+.ac-release .ac-rel-step[data-state=now] { background: var(--acn-watch); border: 1px solid var(--ac-ink); font-weight: 500; color: var(--ac-ink); }
+.ac-release .ac-rel-step[data-state=now] .ac-rel-step-command { color: var(--ac-ink-soft, var(--acn-ink-soft)); }
+.ac-release .ac-rel-step[data-state=next] { color: var(--acr-next); }
+.ac-release .ac-rel-step[data-state=outside] { color: var(--acr-outside); border-style: dashed; }
 
 /* ---- repos ---- */
-.ac-release .ac-rel-repos { display: grid; gap: 12px; padding: 20px 24px 0; }
-.ac-release .ac-rel-repo { border: 0.5px solid var(--acn-border); border-radius: 8px; padding: 12px; min-width: 0; }
-.ac-release .ac-rel-repo-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
-.ac-release .ac-rel-repo-name { min-width: 0; font-family: var(--font-mono, ui-monospace, Menlo, monospace); font-size: 13px; font-weight: 500; overflow-wrap: anywhere; }
-.ac-release .ac-rel-repo-line { position: relative; padding-left: 14px; margin-top: 2px; overflow-wrap: anywhere; }
-.ac-release .ac-rel-repo-line::before { content: "·"; position: absolute; left: 4px; color: var(--acn-muted); }
-.ac-release .ac-pill-public { background: var(--acn-watch-pill); }
-.ac-release .ac-pill-private { background: var(--ac-tint); }
+.ac-release .ac-rel-repos { display: grid; gap: 16px; padding: 16px 24px 22px; }
+.ac-release .ac-rel-repo { border: 1px solid var(--acr-line); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.ac-release .ac-rel-repo-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; font-size: 14px; font-weight: 500; }
+.ac-release .ac-rel-repo-name { min-width: 0; overflow-wrap: anywhere; }
+.ac-release .ac-rel-repo-lines { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.6; }
+.ac-release .ac-rel-repo-line { overflow-wrap: anywhere; }
+.ac-release .ac-pill { padding: 1px 8px; border-radius: 10px; font-size: 11px; }
+.ac-release .ac-pill-public { background: var(--acn-watch-pill); color: var(--ac-ink); }
+.ac-release .ac-pill-private { background: var(--acn-neutral); color: var(--acr-soft); }
 
 /* ---- footer ---- */
-.ac-release .ac-rel-footer { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 20px; margin-top: 20px; padding: 18px 24px 20px; border-top: 0.5px solid var(--acn-border); background: var(--acn-neutral); }
+.ac-release .ac-rel-footer { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; padding: 16px 24px 0; border-top: 1px solid var(--acn-border); background: var(--acn-neutral); }
 .ac-release .ac-rel-footer > .ac-rel-sent { grid-column: 1 / -1; margin-top: 0; }
 .ac-release .ac-rel-review, .ac-release .ac-rel-act { min-width: 0; }
-.ac-release .ac-rel-heading { font-family: var(--ac-font-labels); font-size: 12px; font-weight: 500; color: var(--acn-muted); margin: 0 0 8px; }
-.ac-release.ac-labels-caps .ac-rel-heading, .ac-release.ac-labels-caps .ac-rel-group-title { text-transform: uppercase; letter-spacing: 0.12em; }
-.ac-release .ac-rel-tiles { display: grid; gap: 8px; }
-.ac-release .ac-rel-tile { border: 0.5px solid var(--acn-border); border-radius: 8px; background: var(--acn-surface); min-width: 0; }
-.ac-release .ac-rel-tile[data-tone=good] { background: var(--acn-resolved); color: var(--ac-ink); }
-.ac-release .ac-rel-tile[data-tone=bad] { background: var(--acn-risk); color: var(--ac-ink); }
-.ac-release .ac-rel-tile[data-tone=watch] { background: var(--acn-watch); color: var(--ac-ink); }
-.ac-release .ac-rel-tile-button { display: flex; gap: 8px; align-items: flex-start; width: 100%; max-width: 100%; margin: 0; padding: 8px 10px; font: inherit; color: inherit; text-align: left; background: transparent; border: 0; border-radius: 8px; cursor: pointer; }
-.ac-release .ac-rel-tile-button:hover { box-shadow: inset 0 0 0 1px var(--ac-accent); }
-.ac-release .ac-rel-tile-icon { display: inline-flex; flex: 0 0 auto; margin-top: 2px; }
-.ac-release .ac-rel-tile-text { min-width: 0; overflow-wrap: anywhere; }
-.ac-release .ac-rel-tile-label { font-weight: 500; }
-.ac-release .ac-rel-tile-text small { display: block; font-size: 12px; opacity: 0.75; }
-.ac-release .ac-note { margin-bottom: 12px; }
-.ac-release .ac-note-label { display: block; margin-bottom: 4px; font-size: 12px; color: var(--acn-muted); }
-.ac-release .ac-note input { display: block; width: 100%; min-width: 0; padding: 9px 12px; font: inherit; color: var(--acn-text); background: var(--acn-surface); border: 0.5px solid var(--acn-border-strong); border-radius: 8px; }
-.ac-release .ac-note input::placeholder { color: var(--acn-muted); }
-.ac-release .ac-note-error { margin-top: 4px; color: var(--text-danger, var(--ac-bad)); }
+.ac-release .ac-rel-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 8px; }
+.ac-release .ac-rel-tile { display: flex; min-width: 0; border: 1px solid var(--acr-line); border-radius: 8px; background: var(--acn-surface); }
+.ac-release .ac-rel-tile:hover { border-color: var(--acr-ink); }
+.ac-release .ac-rel-tile-button { display: flex; flex: 1 1 auto; flex-direction: column; justify-content: center; min-width: 0; max-width: 100%; margin: 0; padding: 9px 10px; font: inherit; color: var(--acr-ink); text-align: left; background: transparent; border: 0; border-radius: 8px; cursor: pointer; }
+.ac-release .ac-rel-tile-row { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; }
+.ac-release .ac-rel-tile-icon { display: inline-flex; flex: 0 0 auto; }
+.ac-release .ac-rel-tile-label { min-width: 0; overflow-wrap: anywhere; }
+.ac-release .ac-rel-tile-hint { display: block; margin-top: 2px; font-size: 11px; line-height: 1.35; color: var(--acr-soft); overflow-wrap: anywhere; }
+/* A tile's tone is kept as data-tone but draws nothing: the mockup shows no tone color. */
+
+/* ---- actions: the note, then rows with the button beside its hint ---- */
+.ac-release .ac-note { margin: 0; padding-bottom: 9px; }
+.ac-release .ac-note input { display: block; width: 100%; min-width: 0; height: 46px; padding: 7px 8px 21px; font: inherit; font-size: 13px; line-height: 17px; color: var(--acr-ink); background: var(--acn-surface); border: 1px solid var(--acr-line-strong); border-radius: 8px; }
+.ac-release .ac-note input::placeholder { color: var(--acn-muted); opacity: 1; }
+.ac-release .ac-note-error { margin: 0 0 6px; font-size: 12px; color: var(--text-danger, var(--ac-bad)); }
 .ac-release .ac-note-error:empty { display: none; }
-.ac-release .ac-rel-group { margin-top: 12px; }
-.ac-release .ac-rel-group-title { font-family: var(--ac-font-labels); font-size: 12px; font-weight: 500; color: var(--acn-muted); margin-bottom: 6px; }
-.ac-release .ac-rel-action { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 6px; min-width: 0; }
-.ac-release .ac-button { font: inherit; max-width: 100%; padding: 8px 14px; color: var(--acn-text); background: var(--acn-surface); border: 0.5px solid var(--acn-border-strong); border-radius: 8px; cursor: pointer; text-align: left; overflow-wrap: anywhere; }
-.ac-release .ac-button:hover { border-color: var(--ac-accent); }
+.ac-release .ac-rel-group { display: grid; gap: 6px; margin-top: 14px; }
+.ac-release .ac-rel-note + .ac-rel-group { margin-top: 8px; }
+.ac-release .ac-rel-group-title { margin: 0 0 2px; font-family: var(--ac-font-labels); font-size: 11px; font-weight: 400; color: var(--acr-soft); }
+.ac-release .ac-rel-action { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 7px 10px; border: 1px solid var(--acr-line); border-radius: 8px; background: var(--acn-surface); }
+.ac-release .ac-button { flex: 0 0 auto; max-width: 60%; padding: 1px 6px; font: inherit; font-size: 13px; color: var(--acr-ink); background: var(--acn-surface); border: 1px solid var(--acr-faint); border-radius: 0; cursor: pointer; text-align: left; overflow-wrap: anywhere; }
+.ac-release .ac-button:hover { border-color: var(--acr-ink); }
 .ac-release .ac-button-primary { background: var(--ac-ink); color: var(--acn-on-accent); border-color: var(--ac-ink); }
+.ac-release.ac-rel-dark .ac-button-primary { background: var(--ac-accent); border-color: var(--ac-accent); }
 .ac-release.ac-header-light .ac-button-primary { background: var(--ac-accent); border-color: var(--ac-accent); }
-.ac-release .ac-rel-action-hint { flex: 1 1 12rem; min-width: 0; font-size: 12px; color: var(--acn-muted); overflow-wrap: anywhere; }
-.ac-release .ac-sent { font-size: 12px; color: var(--acn-muted); overflow-wrap: anywhere; }
+.ac-release .ac-rel-action-hint { flex: 1 1 0; min-width: 0; font-size: 11px; line-height: 1.35; color: var(--acr-soft); overflow-wrap: anywhere; }
+.ac-release .ac-rel-action-command { font-family: var(--font-mono, ui-monospace, Menlo, monospace); font-size: 11px; color: var(--acr-soft); }
+.ac-release .ac-sent { font-size: 12px; color: var(--acr-soft); overflow-wrap: anywhere; }
 .ac-release .ac-sent:empty { display: none; }
 
-/* ---- hand-off ---- */
-.ac-release .ac-rel-handoff { padding: 12px 24px 16px; font-size: 12px; color: var(--acn-muted); border-top: 0.5px solid var(--acn-border); }
-.ac-release .ac-rel-handoff .ac-rel-lead { font-weight: 500; color: var(--acn-text); }
-.ac-release .ac-rel-handoff > div { overflow-wrap: anywhere; }
+/* ---- hand-off: one paragraph at the foot of the footer ---- */
+.ac-release .ac-rel-handoff { margin: 0; padding: 14px 24px 18px; font-size: 12px; line-height: 18px; color: var(--acr-soft); background: var(--acn-neutral); }
+.ac-release .ac-rel-handoff .ac-rel-lead { font-weight: inherit; color: inherit; }
+.ac-release .ac-rel-handoff [data-ac] { overflow-wrap: anywhere; }
 
 @media (max-width: 600px) {
-  .ac-release .ac-rel-process, .ac-release .ac-rel-repos { padding-left: 16px; padding-right: 16px; }
-  .ac-release .ac-rel-footer { grid-template-columns: minmax(0, 1fr); padding-left: 16px; padding-right: 16px; }
-  .ac-release .ac-rel-handoff { padding-left: 16px; padding-right: 16px; }
+  .ac-release .ac-kpis { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
 }
