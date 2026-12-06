@@ -1,0 +1,85 @@
+{
+  "steps": [
+    {
+      "label": "Show the raw data",
+      "prompt": "Show the raw data behind the {client} {source} {period} vs {compare} card as a table. Read only."
+    },
+    {
+      "label": "Check against GA4",
+      "when": "!source=GA4",
+      "prompt": "Check the {client} {source} {period} numbers against GA4 for the same dates. Read only."
+    },
+    {
+      "label": "Plan a change",
+      "when": "ad_platform",
+      "prompt": "Suggest changes for {client} based on the {source} {period} card. Suggestions only, change nothing."
+    }
+  ],
+  "files": [
+    {
+      "key": "sheet",
+      "label": "Data export",
+      "hint": "Spreadsheet, every row",
+      "format": "xlsx",
+      "skill": "your-brand-skill",
+      "kit": "spreadsheet template",
+      "prompt": "a data export ({skill}, {kit})"
+    },
+    {
+      "key": "summary",
+      "label": "Summary",
+      "hint": "One page",
+      "format": ["PDF", "DOCX"],
+      "skill": "your-brand-skill",
+      "kit": "report template",
+      "prompt": "a one-page summary as {format} ({skill}, {kit})"
+    },
+    {
+      "key": "issue",
+      "label": "Issue note",
+      "hint": "What broke and what's next",
+      "tag": "Risk flag",
+      "format": "pdf",
+      "skill": "your-brand-skill",
+      "kit": "report template",
+      "when": "risk",
+      "prompt": "a short note on the risk flag ({skill}, {kit})"
+    }
+  ],
+  "messages": [
+    {
+      "key": "update",
+      "label": "Team update",
+      "hint": "To paste in a thread",
+      "format": ["Markdown", "Plain text"],
+      "skill": null,
+      "prompt": "a team update in {format}"
+    },
+    {
+      "key": "email",
+      "label": "Client email draft",
+      "hint": "Attaches ticked files",
+      "format": "draft",
+      "skill": "your-email-skill",
+      "approval": true,
+      "followup": "Then draft a client email with the {skill} skill, attaching the files above. Draft only, never send.",
+      "followup_without_files": "Then draft a client email with the {skill} skill, with the findings in the body. Draft only, never send."
+    }
+  ],
+  "build": {
+    "prompt": "From the {client} {source} {period} vs {compare} card, build in one pass: {items}.",
+    "separator": "; ",
+    "empty": "nothing else"
+  },
+  "change": {
+    "approve": "Approve change set {change_set} for {client} as {approver}. Approve only, don't publish.",
+    "approve_with_note": "Approve change set {change_set} for {client} as {approver}. Approval reference: {note}. Approve only, don't publish.",
+    "edit": "Edit change set {change_set} for {client}: {note}. Re-draft it and show the card. Don't approve.",
+    "cancel": "Cancel change set {change_set} for {client}.",
+    "cancel_with_note": "Cancel change set {change_set} for {client}. Reason: {note}.",
+    "publish": "Publish change set {change_set} for {client} as {approver}.",
+    "retry": "Retry publishing change set {change_set} for {client} as {approver}.",
+    "read_state": "Read the current state of everything in change set {change_set} for {client}.",
+    "turn_on": "Draft a new change set for {client} that turns on campaign {campaign}. Draft only."
+  }
+}

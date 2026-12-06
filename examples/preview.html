@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agency Cards preview</title>
+<style>
+  :root {
+    --surface-2: #FCFBF9; --bg-neutral: #F3F2EE; --bg-page: #FFFFFF;
+    --border: rgba(31, 30, 29, 0.15); --border-strong: rgba(31, 30, 29, 0.3);
+    --text-primary: #1F1E1D; --text-secondary: #6B6A65; --text-danger: #B3261E;
+    --font-sans: system-ui, -apple-system, sans-serif; --font-mono: ui-monospace, Menlo, monospace; --font-voice: Georgia, serif;
+  }
+  :root[data-mode="dark"] {
+    --surface-2: #262624; --bg-neutral: #30302E; --bg-page: #1F1E1D;
+    --border: rgba(255, 255, 255, 0.15); --border-strong: rgba(255, 255, 255, 0.3);
+    --text-primary: #F5F4EF; --text-secondary: #B8B5A9; --text-danger: #F2B8B5;
+  }
+  body { margin: 0; background: var(--bg-page); color: var(--text-primary); font-family: var(--font-sans); }
+  #controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--bg-neutral); font-size: 13px; }
+  #controls label { display: flex; gap: 6px; align-items: center; }
+  #stage { padding: 16px; }
+  #card { margin: 0 auto; max-width: 100%; }
+  #sent { margin: 16px auto 0; padding: 10px 12px; border: 1px dashed var(--border-strong); border-radius: 8px; font: 12px/1.5 var(--font-mono); white-space: pre-wrap; color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<div id="controls">
+  <label>Example
+    <select id="example">
+      <option value="alder-google-ads">Data card: Google Ads</option>
+      <option value="alder-ga4">Data card: GA4</option>
+      <option value="alder-change-set">Change card</option>
+    </select>
+  </label>
+  <label>Theme
+    <select id="theme">
+      <option value="alder">Alder</option>
+      <option value="zamartz">Zamartz</option>
+    </select>
+  </label>
+  <label>Width
+    <select id="width">
+      <option value="820">820</option>
+      <option value="390">390</option>
+    </select>
+  </label>
+  <label>Mode
+    <select id="mode">
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </label>
+</div>
+<div id="stage">
+  <div id="card"></div>
+  <div id="sent">Nothing sent yet. Buttons in the card call sendPrompt(); the message appears here.</div>
+</div>
+<script src="../dist/cards.min.js"></script>
+<script>
+  // Stand-in for the chat host: shows the message a button would send.
+  window.sendPrompt = function (text) {
+    document.getElementById("sent").textContent = "sendPrompt:\n" + text;
+  };
+
+  // Browsers block fetch() on file:// pages, so run this over HTTP:
+  //   npx --yes serve .   (then open /examples/preview.html)
+  var FILES = {
+    examples: {
+      "alder-google-ads": "alder-google-ads.json",
+      "alder-ga4": "alder-ga4.json",
+      "alder-change-set": "alder-change-set.json"
+    },
+    themes: { alder: "../themes/alder.json", zamartz: "../themes/zamartz.json" },
+    actions: "../actions/actions.example.json"
+  };
+  var cache = {};
+
+  function load(path) {
+    if (!cache[path]) cache[path] = fetch(path).then(function (response) { return response.json(); });
+    return cache[path];
+  }
+
+  function pick(id) { return document.getElementById(id).value; }
+
+  function render() {
+    var exampleKey = pick("example");
+    document.documentElement.setAttribute("data-mode", pick("mode"));
+    document.getElementById("card").style.width = pick("width") + "px";
+    Promise.all([
+      load(FILES.themes[pick("theme")]),
+      load("./" + FILES.examples[exampleKey]),
+      load(FILES.actions)
+    ]).then(function (loaded) {
+      var root = document.getElementById("card");
+      var method = exampleKey === "alder-change-set" ? "change" : "data";
+      AgencyCards[method](root, loaded[0], loaded[1], loaded[2]);
+    }).catch(function (error) {
+      document.getElementById("card").textContent = "Could not load: " + error.message;
+    });
+  }
+
+  ["example", "theme", "width", "mode"].forEach(function (id) {
+    document.getElementById(id).addEventListener("change", render);
+  });
+  render();
+</script>
+</body>
+</html>

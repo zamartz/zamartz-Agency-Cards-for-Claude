@@ -1,0 +1,166 @@
+/* Data card styles. Every color and font comes from a CSS variable: the theme's --ac-* variables set by src/core.js, or the chat's own neutrals (--surface-2, --bg-neutral, --border, --text-primary, --text-secondary). No literal brand colors here. */
+
+.ac-card {
+  /* Neutrals: the theme's color when it gives one, otherwise the chat's own. */
+  --acn-surface: var(--ac-surface, var(--surface-2, Canvas));
+  --acn-neutral: var(--ac-page, var(--bg-neutral, color-mix(in srgb, CanvasText 6%, Canvas)));
+  --acn-border: var(--border, color-mix(in srgb, CanvasText 15%, transparent));
+  --acn-border-strong: var(--border-strong, color-mix(in srgb, CanvasText 30%, transparent));
+  --acn-text: var(--text-primary, CanvasText);
+  --acn-muted: var(--ac-muted, var(--text-secondary, color-mix(in srgb, CanvasText 60%, Canvas)));
+  --acn-on-accent: var(--ac-on-accent, white);
+  /* Tints: the theme's color when it gives one, otherwise mixed from the required colors. */
+  --acn-risk: var(--ac-risk-tint, color-mix(in srgb, var(--ac-bad) 18%, white));
+  --acn-watch: var(--ac-watch-tint, color-mix(in srgb, var(--ac-series-3) 28%, white));
+  --acn-resolved: var(--ac-resolved-tint, color-mix(in srgb, var(--ac-good) 18%, white));
+  --acn-healthy: var(--ac-healthy-tint, color-mix(in srgb, var(--ac-good) 24%, white));
+  --acn-watch-pill: var(--ac-watch-pill, color-mix(in srgb, var(--ac-series-3) 40%, white));
+  --acn-broken: var(--ac-broken-tint, color-mix(in srgb, var(--ac-bad) 30%, white));
+  --acn-ink-soft: var(--ac-ink-soft, color-mix(in srgb, var(--ac-ink) 75%, var(--ac-tint)));
+
+  font-family: var(--ac-font-body);
+  border: 0.5px solid var(--acn-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--acn-surface);
+  color: var(--acn-text);
+  box-sizing: border-box;
+}
+.ac-card *, .ac-card *::before, .ac-card *::after { box-sizing: border-box; }
+.ac-card ::selection { background: var(--ac-tint); color: var(--ac-ink); }
+.ac-card button:focus-visible, .ac-card select:focus-visible, .ac-card input:focus-visible { outline: 2px solid var(--ac-accent); outline-offset: 2px; }
+.ac-card .ac-sec { padding: 0 24px; }
+
+/* ---------------------------------------------------------------- header */
+.ac-card .ac-header { position: relative; overflow: hidden; padding: 20px 24px 22px; background: var(--ac-ink); color: var(--acn-on-accent); }
+.ac-card.ac-header-light .ac-header { background: var(--ac-page, var(--bg-neutral, var(--acn-neutral))); color: var(--ac-ink); border-bottom: 0.5px solid var(--acn-border); }
+.ac-card .ac-hd { position: relative; }
+.ac-card.ac-motif-slant .ac-hd, .ac-card.ac-motif-mark .ac-hd { padding-right: 250px; }
+.ac-card .ac-slant { position: absolute; top: 0; right: 88px; width: 36px; height: 100%; background: var(--ac-accent); transform: skewX(-36deg); transform-origin: top left; }
+.ac-card .ac-mark { position: absolute; top: 18px; right: 20px; color: var(--ac-highlight); font-size: 14px; letter-spacing: 1px; font-weight: 600; }
+.ac-card .ac-brandline { display: flex; align-items: center; gap: 10px; }
+.ac-card .ac-logo { display: inline-block; width: var(--ac-logo-size, 18px); height: var(--ac-logo-size, 18px); flex: 0 0 auto; background-size: contain; background-position: center; background-repeat: no-repeat; }
+.ac-card .ac-eyebrow { font-family: var(--ac-font-labels); font-size: 13px; color: color-mix(in srgb, var(--ac-tint) 85%, transparent); }
+.ac-card.ac-header-light .ac-eyebrow { color: var(--acn-muted); }
+.ac-card .ac-title { font-family: var(--ac-font-display); font-size: 24px; font-weight: 500; margin-top: 12px; line-height: 1.25; }
+.ac-card .ac-title em { font-family: var(--ac-font-emphasis); font-style: italic; font-weight: 400; color: var(--ac-highlight); }
+.ac-card .ac-dek { font-size: 14px; line-height: 1.5; margin-top: 8px; color: var(--ac-tint); }
+.ac-card.ac-header-light .ac-dek { color: var(--ac-ink); }
+
+/* ------------------------------------------------------------------ KPIs */
+.ac-card .ac-kpis { display: grid; grid-template-columns: repeat(var(--ac-kpi-count, 4), minmax(0, 1fr)); gap: 12px; padding: 20px 24px 0; }
+.ac-card .ac-kpi { border-radius: 8px; padding: 12px; background: var(--acn-neutral); }
+.ac-card .ac-kpi[data-hero] { background: var(--ac-accent); color: var(--acn-on-accent); }
+.ac-card .ac-kpi-label { font-size: 12px; color: var(--acn-muted); }
+.ac-card .ac-kpi-value { font-size: 24px; font-weight: 500; margin-top: 4px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ac-card .ac-kpi-delta { font-size: 12px; margin-top: 6px; color: var(--acn-muted); }
+.ac-card .ac-kpi-basis { font-family: var(--ac-font-labels); font-size: 11px; margin-top: 8px; color: var(--acn-muted); }
+.ac-card .ac-kpi[data-hero] .ac-kpi-label { color: color-mix(in srgb, var(--acn-on-accent) 85%, transparent); }
+.ac-card .ac-kpi[data-hero] .ac-kpi-delta { color: color-mix(in srgb, var(--acn-on-accent) 90%, transparent); }
+.ac-card .ac-kpi[data-hero] .ac-kpi-basis { color: color-mix(in srgb, var(--acn-on-accent) 75%, transparent); }
+.ac-card .ac-arrow { margin-right: 4px; }
+.ac-card .ac-arrow.ac-good { color: var(--ac-good); }
+.ac-card .ac-arrow.ac-bad { color: var(--ac-bad); }
+.ac-card .ac-arrow.ac-white { color: white; }
+
+/* ----------------------------------------------------------------- flags */
+.ac-card .ac-flags { display: grid; gap: 8px; margin-top: 16px; }
+.ac-card .ac-flag { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 8px; font-size: 13px; line-height: 1.45; color: var(--ac-ink); }
+.ac-card .ac-flag[data-tone=risk] { background: var(--acn-risk); }
+.ac-card .ac-flag[data-tone=watch] { background: var(--acn-watch); }
+.ac-card .ac-flag[data-tone=resolved] { background: var(--acn-resolved); }
+/* Context flag and Investigate button carry ink text, so they stay on a light surface in dark mode too. */
+.ac-card .ac-flag[data-tone=context] { background: var(--ac-surface, white); border: 0.5px solid var(--acn-border); }
+.ac-card .ac-flag > svg { width: 16px; height: 16px; margin-top: 2px; flex: 0 0 16px; }
+.ac-card .ac-flag b { font-weight: 600; }
+.ac-card .ac-go { margin-left: auto; flex: 0 0 auto; font: inherit; font-size: 12px; font-weight: 500; background: var(--ac-surface, white); color: var(--ac-ink); border: 0.5px solid color-mix(in srgb, var(--ac-ink) 25%, transparent); border-radius: 6px; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+.ac-card .ac-go:hover { border-color: var(--ac-ink); }
+
+/* ---------------------------------------------------------------- charts */
+.ac-card .ac-charts-sec { margin-top: 24px; }
+.ac-card .ac-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ac-card .ac-charts.ac-one-wide { grid-template-columns: 1fr; }
+.ac-card .ac-chart { border: 0.5px solid var(--acn-border); border-radius: 8px; padding: 12px; min-width: 0; }
+.ac-card .ac-chart-title { font-size: 13px; font-weight: 500; }
+.ac-card .ac-drawing { margin-top: 8px; }
+.ac-card svg.ac-drawing { width: 100%; height: auto; display: block; }
+.ac-card .ac-source { font-size: 12px; color: var(--acn-muted); margin-top: 8px; }
+.ac-card svg text { fill: var(--acn-muted); }
+.ac-card svg text.ac-strong { fill: var(--acn-text); }
+.ac-card svg .ac-grid { stroke: var(--acn-border); stroke-width: 0.5; }
+.ac-card svg .ac-marker { stroke: var(--ac-ink); stroke-opacity: 0.35; stroke-dasharray: 2 3; }
+.ac-card svg .ac-prev-line { fill: none; stroke: var(--ac-ink); stroke-opacity: 0.3; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ac-card svg .ac-main-line { fill: none; stroke: var(--ac-series-1); stroke-width: 2; }
+.ac-card svg .ac-dot { fill: var(--ac-series-1); }
+.ac-card svg .ac-worst { fill: none; stroke: var(--ac-bad); stroke-width: 2; }
+.ac-card svg .ac-slice { stroke: var(--acn-surface); stroke-width: 1.5; }
+.ac-card svg .ac-segment { stroke: var(--acn-surface); stroke-width: 1; }
+.ac-card svg .ac-gauge-track { fill: none; stroke: var(--acn-neutral); stroke-width: 14; }
+.ac-card svg .ac-gauge-value { fill: none; stroke-width: 14; }
+.ac-card svg .ac-gauge-target { stroke: var(--acn-text); stroke-width: 2; }
+.ac-card .ac-ring-row { display: flex; gap: 16px; align-items: center; margin-top: 8px; }
+.ac-card .ac-ring-row svg.ac-ring { width: 120px; height: auto; flex: 0 0 120px; }
+.ac-card .ac-breakdown { flex: 1; min-width: 0; display: grid; gap: 6px; font-size: 12px; }
+.ac-card .ac-breakdown-row { display: flex; align-items: center; gap: 6px; }
+.ac-card .ac-swatch { width: 8px; height: 8px; border-radius: 2px; flex: 0 0 8px; }
+.ac-card .ac-breakdown-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ac-card .ac-breakdown-value { font-variant-numeric: tabular-nums; color: var(--acn-muted); }
+.ac-card .ac-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; font-size: 12px; }
+.ac-card .ac-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+
+/* ----------------------------------------------------------------- table */
+.ac-card .ac-table-row { margin-top: 20px; }
+.ac-card .ac-table-title { margin-bottom: 6px; }
+.ac-card .ac-table-scroll { overflow-x: auto; }
+.ac-card .ac-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.ac-card .ac-table th { font-weight: 500; text-align: left; color: var(--acn-muted); font-size: 12px; padding: 6px 8px; border-bottom: 1px solid var(--acn-text); }
+.ac-card .ac-table td { padding: 7px 8px; border-bottom: 0.5px solid var(--acn-border); }
+.ac-card .ac-table .ac-num { text-align: right; }
+.ac-card .ac-table .ac-total td { border-top: 1px solid var(--acn-text); border-bottom: 0; font-weight: 500; }
+.ac-card .ac-pill { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 999px; color: var(--ac-ink); white-space: nowrap; background: var(--ac-tint); }
+.ac-card .ac-pill[data-health=Healthy] { background: var(--acn-healthy); }
+.ac-card .ac-pill[data-health=Watch] { background: var(--acn-watch-pill); }
+.ac-card .ac-pill[data-health=Broken] { background: var(--acn-broken); }
+
+/* ----------------------------------------------------------- bottom line */
+.ac-card .ac-bottom-sec { margin-top: 20px; }
+.ac-card .ac-bottom { font-size: 14px; line-height: 1.5; padding: 14px 16px; border-radius: 8px; background: var(--ac-tint); color: var(--ac-ink); }
+.ac-card .ac-bottom b { font-weight: 600; }
+
+/* --------------------------------------------------------------- actions */
+.ac-card .ac-actions { margin-top: 20px; padding: 18px 24px 20px; border-top: 0.5px solid var(--acn-border); background: var(--acn-neutral); }
+.ac-card .ac-group-label { font-family: var(--ac-font-labels); font-size: 12px; font-weight: 500; color: var(--acn-muted); margin: 0 0 8px; }
+/* A theme that names a labels font gets small caps-style labels: uppercase and tracked. */
+.ac-card.ac-labels-caps .ac-eyebrow { font-size: 12px; }
+.ac-card.ac-labels-caps .ac-eyebrow, .ac-card.ac-labels-caps .ac-kpi-basis, .ac-card.ac-labels-caps .ac-group-label { text-transform: uppercase; letter-spacing: 0.12em; }
+.ac-card .ac-steps { display: flex; flex-wrap: wrap; gap: 8px; }
+.ac-card .ac-steps button { font: inherit; font-size: 13px; background: transparent; border: 0.5px solid var(--acn-border-strong); border-radius: 6px; padding: 6px 12px; color: var(--acn-text); cursor: pointer; }
+.ac-card .ac-steps button:hover { border-color: var(--ac-accent); color: var(--ac-accent); }
+.ac-card .ac-cols { display: grid; grid-template-columns: 3fr 2fr; gap: 20px; margin-top: 18px; }
+.ac-card .ac-col { min-width: 0; }
+.ac-card .ac-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ac-card .ac-col-messages .ac-tiles { grid-template-columns: 1fr; }
+.ac-card .ac-tile { border: 0.5px solid var(--acn-border); border-radius: 8px; padding: 8px 10px; background: var(--acn-surface); font-size: 13px; min-width: 0; transition: border-color 0.15s, background 0.15s; }
+.ac-card .ac-tile.on { border-color: var(--ac-accent); background: var(--ac-tint); color: var(--ac-ink); }
+.ac-card .ac-tile label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.ac-card .ac-tile input { margin-top: 2px; accent-color: var(--ac-accent); }
+.ac-card .ac-tile small { display: block; font-size: 12px; color: var(--acn-muted); margin-top: 1px; }
+.ac-card .ac-tile.on small { color: var(--acn-ink-soft); }
+.ac-card .ac-tile select { display: block; box-sizing: border-box; font: inherit; font-size: 12px; line-height: 1.3; height: auto; min-height: 0; margin: 6px 0 0 24px; padding: 3px 6px; width: auto; max-width: calc(100% - 24px); }
+.ac-card .ac-tag { font-family: var(--ac-font-labels); font-size: 11px; font-weight: 500; color: var(--acn-ink-soft); background: var(--acn-watch-pill); border-radius: 4px; padding: 0 5px; margin-left: 4px; }
+.ac-card .ac-bar { display: flex; align-items: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+.ac-card .ac-build { font: inherit; font-size: 13px; font-weight: 500; background: var(--ac-ink); color: var(--acn-on-accent); border: 0; border-radius: 6px; padding: 8px 16px; cursor: pointer; }
+.ac-card .ac-build:disabled { opacity: 0.4; cursor: default; }
+.ac-card .ac-count, .ac-card .ac-sent { font-size: 12px; color: var(--acn-muted); }
+.ac-card .ac-handoff { font-size: 12px; color: var(--acn-muted); margin-top: 8px; }
+.ac-card .ac-handoff b { font-weight: 500; color: var(--acn-text); }
+.ac-card .ac-sent { margin-top: 8px; overflow-wrap: anywhere; }
+.ac-card .ac-sent:empty { display: none; }
+
+/* ----------------------------------------------------------- small screens */
+@media (max-width: 600px) {
+  .ac-card .ac-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ac-card .ac-charts, .ac-card .ac-cols, .ac-card .ac-tiles { grid-template-columns: 1fr; }
+  .ac-card.ac-motif-slant .ac-hd, .ac-card.ac-motif-mark .ac-hd { padding-right: 56px; }
+  .ac-card .ac-slant { right: -8px; width: 28px; height: 64px; }
+}

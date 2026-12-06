@@ -1,0 +1,50 @@
+{
+  "client_label": "Alder (demo)",
+  "client_key": "alder",
+  "platform": "Meta",
+  "stage": "draft",
+  "change_set_id": "alder-dec-budgets",
+  "approver": "demo-approver",
+  "require_ref": false,
+  "on_off": "",
+  "lines": [
+    {
+      "line_no": 1,
+      "level": "adset",
+      "field": "daily_budget_usd",
+      "name": "alder_us_prospecting_holiday",
+      "before": "40",
+      "requested": "60",
+      "result": "pending"
+    },
+    {
+      "line_no": 2,
+      "level": "adset",
+      "field": "daily_budget_usd",
+      "name": "alder_us_retargeting_holiday",
+      "before": "25",
+      "requested": "30",
+      "result": "pending"
+    },
+    {
+      "line_no": 3,
+      "level": "campaign",
+      "field": "status",
+      "name": "alder_us_gifting_dec",
+      "before": "PAUSED",
+      "requested": "ACTIVE",
+      "result": "pending"
+    },
+    {
+      "line_no": 4,
+      "level": "ad",
+      "field": "ad_url_tags",
+      "name": "alder_gift_guide_carousel_v2",
+      "before": "utm_campaign=gift_guide",
+      "requested": "utm_campaign=gift_guide_dec",
+      "result": "pending"
+    }
+  ],
+  "delivery": [],
+  "held_off": []
+}

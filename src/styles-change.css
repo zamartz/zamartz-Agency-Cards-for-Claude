@@ -1,0 +1,107 @@
+/* Change card styles. Owned by the change-card build step. Every color and font comes from a CSS variable set by src/core.js. */
+
+.ac-change {
+  --ac-change-surface: var(--ac-surface, var(--surface-2));
+  --ac-change-muted: var(--ac-muted, var(--text-secondary));
+  --ac-change-on-accent: var(--ac-on-accent, var(--bg-page));
+  --ac-change-mono: var(--font-mono, ui-monospace, Menlo, monospace);
+  box-sizing: border-box;
+  font-family: var(--ac-font-body);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background: var(--ac-change-surface);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: left;
+}
+.ac-change *, .ac-change *::before, .ac-change *::after { box-sizing: border-box; }
+.ac-change .ac-muted { color: var(--ac-change-muted); }
+.ac-change .ac-mono { font-family: var(--ac-change-mono); font-size: 12px; overflow-wrap: anywhere; }
+
+/* ---- header ---- */
+.ac-change .ac-header { position: relative; overflow: hidden; padding: 20px 24px; }
+.ac-change.ac-header-dark .ac-header { background: var(--ac-ink); color: var(--ac-change-on-accent); }
+.ac-change.ac-header-light .ac-header { background: var(--ac-page, var(--ac-change-surface)); color: var(--ac-ink); border-bottom: 0.5px solid var(--border); }
+.ac-change .ac-slant { position: absolute; top: 0; right: 88px; width: 36px; height: 100%; background: var(--ac-accent); transform: skewX(-36deg); transform-origin: top left; }
+.ac-change .ac-eyebrow-row, .ac-change .ac-title, .ac-change .ac-stepper { position: relative; }
+.ac-change .ac-eyebrow-row { display: flex; align-items: center; justify-content: flex-start; gap: 10px; padding-right: 140px; }
+.ac-change .ac-logo { display: inline-block; flex: 0 0 auto; width: var(--ac-logo-size, 18px); height: var(--ac-logo-size, 18px); background-position: center; background-repeat: no-repeat; background-size: contain; }
+.ac-change.ac-header-dark .ac-eyebrow { color: color-mix(in srgb, var(--ac-tint) 80%, transparent); font-size: 13px; }
+.ac-change.ac-header-light .ac-eyebrow { color: var(--ac-change-muted); font-family: var(--ac-font-labels); font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; }
+.ac-change .ac-title { margin-top: 10px; padding-right: 140px; font-family: var(--ac-font-display); font-size: 22px; font-weight: 500; line-height: 1.25; }
+.ac-change .ac-title em { font-family: var(--ac-font-emphasis); font-style: italic; font-weight: 400; color: var(--ac-highlight); }
+.ac-change:not(.ac-motif-slant) .ac-eyebrow-row, .ac-change:not(.ac-motif-slant) .ac-title { padding-right: 0; }
+.ac-change .ac-stepper { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.ac-change .ac-step { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; line-height: 18px; font-weight: 500; white-space: nowrap; }
+.ac-change.ac-header-dark .ac-step[data-state=done] { background: var(--ac-tint); color: var(--ac-ink); }
+.ac-change.ac-header-dark .ac-step[data-state=current] { background: var(--ac-highlight); color: var(--ac-ink); }
+.ac-change.ac-header-dark .ac-step[data-state=todo] { color: color-mix(in srgb, var(--ac-tint) 75%, transparent); box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--ac-tint) 50%, transparent); }
+.ac-change.ac-header-light .ac-step[data-state=done] { background: var(--ac-tint); color: var(--ac-ink); }
+.ac-change.ac-header-light .ac-step[data-state=current] { background: var(--ac-accent); color: var(--ac-change-on-accent); }
+.ac-change.ac-header-light .ac-step[data-state=todo] { color: var(--ac-change-muted); box-shadow: inset 0 0 0 1px var(--border-strong); }
+
+/* ---- on/off note ---- */
+.ac-change .ac-onoff { padding: 16px 24px; line-height: 1.55; }
+.ac-change .ac-onoff-head { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; }
+.ac-change .ac-onoff-icon { display: inline-flex; flex: 0 0 auto; color: var(--ac-accent); }
+.ac-change .ac-onoff-grid { margin-top: 10px; display: grid; gap: 6px; }
+.ac-change .ac-onoff-row { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.ac-change .ac-heads-up { display: flex; gap: 8px; margin-top: 12px; padding: 10px 12px; background: var(--ac-watch-tint, var(--ac-tint)); border-left: 3px solid var(--ac-highlight); color: var(--ac-ink); }
+.ac-change .ac-heads-up-icon { display: inline-flex; flex: 0 0 auto; margin-top: 2px; }
+
+/* ---- lines ---- */
+.ac-change .ac-line { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 12px 24px; border-top: 0.5px solid var(--border); }
+.ac-change .ac-line-main { min-width: 0; }
+.ac-change .ac-line-label { font-size: 12px; }
+.ac-change .ac-line-name { margin: 2px 0 4px; }
+.ac-change .ac-line-change { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; font-size: 14px; overflow-wrap: anywhere; }
+.ac-change .ac-line-before { color: var(--ac-change-muted); text-decoration: line-through; }
+.ac-change .ac-line-arrow { color: var(--ac-change-muted); }
+.ac-change .ac-line-after { font-weight: 500; }
+.ac-change .ac-line-why { margin-top: 4px; font-size: 12px; color: var(--ac-change-muted); }
+.ac-change .ac-line-why-problem { color: var(--text-danger); }
+
+/* ---- pills ---- */
+.ac-change .ac-pill { display: inline-block; flex: 0 0 auto; padding: 3px 10px; border-radius: 999px; font-size: 12px; line-height: 18px; font-weight: 500; white-space: nowrap; }
+.ac-change .ac-pill-pending { background: var(--ac-tint); color: var(--ac-ink); }
+.ac-change .ac-pill-ok { background: var(--ac-ink); color: var(--ac-change-on-accent); }
+.ac-change .ac-pill-noop { background: var(--bg-neutral); color: var(--ac-change-muted); }
+.ac-change .ac-pill-broken { background: var(--ac-broken-tint, color-mix(in srgb, var(--ac-bad) 20%, var(--ac-change-surface))); color: var(--text-danger); }
+.ac-change .ac-pill-watch { background: var(--ac-watch-pill, var(--ac-tint)); color: var(--ac-ink); }
+.ac-change .ac-pill-good { background: var(--ac-healthy-tint, color-mix(in srgb, var(--ac-good) 22%, var(--ac-change-surface))); color: var(--ac-ink); }
+
+/* ---- delivery ---- */
+.ac-change .ac-delivery { padding: 12px 24px; border-top: 0.5px solid var(--border); }
+.ac-change .ac-delivery-head { font-size: 12px; }
+.ac-change .ac-delivery-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 0 0; }
+
+/* ---- note, buttons ---- */
+.ac-change .ac-actions { padding: 16px 24px; border-top: 0.5px solid var(--border); }
+.ac-change .ac-note { margin-bottom: 12px; }
+.ac-change .ac-note-label { display: block; margin-bottom: 4px; font-size: 12px; }
+.ac-change .ac-note input { display: block; width: 100%; min-width: 0; padding: 9px 12px; font: inherit; color: var(--text-primary); background: var(--bg-page); border: 0.5px solid var(--border-strong); border-radius: 8px; }
+.ac-change .ac-note input::placeholder { color: var(--ac-change-muted); }
+.ac-change .ac-note-error { margin-top: 4px; color: var(--text-danger); }
+.ac-change .ac-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.ac-change .ac-button { font: inherit; padding: 8px 14px; color: var(--text-primary); background: var(--bg-page); border: 0.5px solid var(--border-strong); border-radius: 8px; cursor: pointer; width: auto; overflow-wrap: anywhere; text-align: left; }
+.ac-change .ac-button-primary { background: var(--ac-ink); color: var(--ac-change-on-accent); border-color: var(--ac-ink); }
+.ac-change.ac-header-light .ac-button-primary { background: var(--ac-accent); border-color: var(--ac-accent); }
+.ac-change .ac-button:hover { border-color: var(--ac-accent); }
+.ac-change .ac-button:focus-visible, .ac-change .ac-note input:focus-visible { outline: 2px solid var(--ac-accent); outline-offset: 2px; }
+.ac-change .ac-sent { margin-top: 8px; font-size: 12px; overflow-wrap: anywhere; }
+.ac-change .ac-sent:empty { display: none; }
+
+/* ---- narrow: stack cleanly, slant shrinks to a corner tab ---- */
+@media (max-width: 600px) {
+  .ac-change .ac-header { padding: 16px; }
+  .ac-change .ac-slant { right: 16px; width: 22px; height: 30px; }
+  .ac-change .ac-eyebrow-row, .ac-change .ac-title { padding-right: 48px; }
+  .ac-change:not(.ac-motif-slant) .ac-eyebrow-row, .ac-change:not(.ac-motif-slant) .ac-title { padding-right: 0; }
+  .ac-change .ac-title { font-size: 20px; }
+  .ac-change .ac-onoff, .ac-change .ac-line, .ac-change .ac-delivery, .ac-change .ac-actions { padding-left: 16px; padding-right: 16px; }
+  .ac-change .ac-onoff-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .ac-change .ac-line { gap: 10px; }
+  .ac-change .ac-buttons { flex-direction: column; align-items: stretch; }
+}

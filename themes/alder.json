@@ -1,0 +1,33 @@
+{
+  "name": "Alder",
+  "logo": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%20stroke%3D%22%232A2018%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2229%22%2F%3E%3Cpath%20d%3D%22M15%2043h34L36%2023l-5%207.5L26%2025z%22%2F%3E%3Cpath%20d%3D%22M36%2023l-3%209%203-1.5M26%2025l-2%206%22%2F%3E%3C%2Fsvg%3E",
+  "logo_size": 28,
+  "header": "light",
+  "colors": {
+    "ink": "#2A2018",
+    "accent": "#A65731",
+    "highlight": "#A65731",
+    "tint": "#EFDDCF",
+    "surface": "#FBF7EE",
+    "page": "#EFE7D7",
+    "muted": "#7C7260",
+    "good": "#5F6B45",
+    "bad": "#9B4029",
+    "on_accent": "#FFFFFF"
+  },
+  "series": [
+    "#A65731",
+    "#5E6E76",
+    "#A99C80",
+    "#D4C4A6"
+  ],
+  "fonts": {
+    "display": "Spectral",
+    "body": "Hanken Grotesk",
+    "labels": "Spline Sans Mono"
+  },
+  "motif": {
+    "slant": false,
+    "mark": false
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "Zamartz",
+  "logo": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2294.8%2094.8%20890.4%20890.4%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M94.8%2C94.8v890.4h890.4V94.8H94.8ZM229.5%2C233.7h443L229.5%2C846.3V233.7ZM850.5%2C846.5h-443L850.5%2C233.5v613.1Z%22/%3E%3C/svg%3E",
+  "logo_size": 18,
+  "header": "dark",
+  "colors": {
+    "ink": "#000069",
+    "accent": "#1D55FF",
+    "highlight": "#FFE05E",
+    "tint": "#E9F2FF",
+    "good": "#21DF7F",
+    "bad": "#DC5440",
+    "on_accent": "#FFFFFF",
+    "ink_soft": "#3E3E86",
+    "risk_tint": "#FBE3DF",
+    "watch_tint": "#FFFCCF",
+    "resolved_tint": "#E3FBEF",
+    "healthy_tint": "#D3F9E5",
+    "watch_pill": "#FFF3B8",
+    "broken_tint": "#F8CFC8"
+  },
+  "series": [
+    "#1D55FF",
+    "#000069",
+    "#3B55A3",
+    "#BFBFD9"
+  ],
+  "fonts": {
+    "body": "Archivo",
+    "emphasis": "Bitter"
+  },
+  "motif": {
+    "slant": true,
+    "mark": true
+  }
+}

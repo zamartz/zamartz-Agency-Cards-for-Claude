@@ -1,0 +1,204 @@
+{
+  "client_label": "Alder (demo)",
+  "client_key": "alder",
+  "source": "Google Ads",
+  "period": "Nov 29 – Dec 5",
+  "compare": "prior 7 days",
+  "ad_platform": true,
+  "title": [
+    "Spend held, but ",
+    "PMax",
+    " stopped counting."
+  ],
+  "dek": "Conversions fell 22% on flat spend. Most of the drop traces to the Dec 2 site release, so we'd check tracking before touching bids.",
+  "pulled": "2026-12-06 12:10 ET",
+  "kpis": [
+    {
+      "label": "Conversions",
+      "value": "412",
+      "prev": "528",
+      "delta": "−22.0%",
+      "dir": "down",
+      "good": false,
+      "hero": true,
+      "basis": "Modeled"
+    },
+    {
+      "label": "Cost per conversion",
+      "value": "$44.71",
+      "prev": "$34.38",
+      "delta": "+$10.33",
+      "dir": "up",
+      "good": false,
+      "basis": "Modeled"
+    },
+    {
+      "label": "ROAS",
+      "value": "3.1x",
+      "prev": "4.0x",
+      "delta": "−0.9x",
+      "dir": "down",
+      "good": false,
+      "basis": "Modeled"
+    },
+    {
+      "label": "Spend",
+      "value": "$18,420",
+      "prev": "$18,150",
+      "delta": "+1.5%",
+      "dir": "up",
+      "good": true,
+      "basis": "Measured"
+    }
+  ],
+  "flags": [
+    {
+      "tone": "risk",
+      "text": "Performance Max conversions dropped 46% after the Dec 2 site release. The purchase tag fired on 71% of orders since then (98% before).",
+      "investigate": "Investigate the {client} {source} risk flag: check purchase tag firing since the Dec 2 release in the site error monitor and the tag manager, and compare Google Ads conversions to GA4 orders by day. Read only."
+    },
+    {
+      "tone": "resolved",
+      "text": "Brand search was budget-capped through Nov 30. The cap came off Dec 1 and impression share is back to 92%."
+    }
+  ],
+  "charts": [
+    {
+      "type": "line",
+      "title": "Daily cost per conversion",
+      "format": "money",
+      "better": "down",
+      "values": [
+        32.1,
+        33.8,
+        34.6,
+        47.9,
+        52.3,
+        55,
+        57.4
+      ],
+      "prev": [
+        33,
+        34.1,
+        33.2,
+        32.8,
+        33.9,
+        34,
+        33.5
+      ],
+      "labels": [
+        "Nov 29",
+        "Dec 5"
+      ],
+      "marker": [
+        3,
+        "Dec 2 release"
+      ],
+      "note": "Lower is better · dashed is prior week",
+      "basis": "Modeled"
+    },
+    {
+      "type": "donut",
+      "title": "Spend by campaign type",
+      "format": "money",
+      "items": [
+        [
+          "Performance Max",
+          8120
+        ],
+        [
+          "Search, non-brand",
+          5460
+        ],
+        [
+          "Search, brand",
+          2950
+        ],
+        [
+          "Shopping",
+          1890
+        ]
+      ],
+      "note": "Share of $18.4k",
+      "basis": "Measured"
+    }
+  ],
+  "table": {
+    "title": "Raw numbers · campaigns",
+    "cols": [
+      "Campaign",
+      "Tracking",
+      "Spend",
+      "Conv.",
+      "Cost / conv.",
+      "Conv. change"
+    ],
+    "rows": [
+      [
+        "Performance Max · All products",
+        {
+          "pill": "Broken"
+        },
+        "$8,120",
+        "118",
+        "$68.81",
+        [
+          "−46%",
+          false
+        ]
+      ],
+      [
+        "Search · Non-brand",
+        {
+          "pill": "Watch"
+        },
+        "$5,460",
+        "162",
+        "$33.70",
+        [
+          "−12%",
+          false
+        ]
+      ],
+      [
+        "Search · Brand",
+        {
+          "pill": "Healthy"
+        },
+        "$2,950",
+        "98",
+        "$30.10",
+        [
+          "+9%",
+          true
+        ]
+      ],
+      [
+        "Shopping · Top sellers",
+        {
+          "pill": "Healthy"
+        },
+        "$1,890",
+        "34",
+        "$55.59",
+        [
+          "−3%",
+          false
+        ]
+      ]
+    ],
+    "total": [
+      "Total",
+      "",
+      "$18,420",
+      "412",
+      "$44.71",
+      [
+        "−22%",
+        false
+      ]
+    ],
+    "basis": "Spend Measured · conversions Modeled (data-driven attribution)"
+  },
+  "bottom": "Hold Performance Max bids and budgets until the purchase tag is fixed, then re-read this week with corrected conversions."
+}
